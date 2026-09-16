@@ -120,3 +120,20 @@ Select option (1 or 2): 1
 
 - Deletes multiple entries of vercel deployment to cleanup your dashboard.
 - Keep the latest entry from each branch (git deployments).
+
+
+---
+
+## wingetstore.bat
+
+**Run it as `wingetstore [args]`**
+- If for some reason you do not have microsoft app store installed neither the service running but want to install store apps, the native `winget` installer works fine for installing and uninstalling but not for upgrading. 
+    - winget will happily update from any other source but not store apps, as it cannot fetch the store version so winget has no way to compare if the store version is newer or not.
+- this script runs another powershell script beside it, which fetches this data directly from web, and then uses winget as a backend to force upgrade the app.
+
+### Syntax
+
+- `wingetstore list` shows all 68 Store apps with installed version, catalog version and status.
+- `wingetstore upgrade` shows only apps with something newer, with the version difference.
+- `wingetstore upgrade --all` runs winget install from the msstore source with --force for each of those.
+- `wingetstore upgrade <id>` does the same for one app. The id can be a Store product id, a package family name or part of the name. If a name matches more than one app it lists them and stops.
