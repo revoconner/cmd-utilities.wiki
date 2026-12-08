@@ -69,18 +69,21 @@ Python 3.11.9
 Help:
 
 ```
-runver
 runver - run the Nth program of a given name found on PATH
 
 usage: runver <n> <program> [args...]
-       runver list <program>
+       runver --list <program>
+       runver --switch <a> <b> <program>
 
-  <n>      1-based index in cmd's search order, so 1 is what typing
-           the bare name would run, 2 the first shadowed one, and so on
-  list     show every match with its index, in search order
+  <n>       1-based index in cmd's search order, so 1 is what typing
+            the bare name would run, 2 the first shadowed one, and so on
+  --list    show every match with its index, in search order
+  --switch  swap the saved PATH entries of match <a> and match <b> in place,
+            needs elevation when either one is in the system PATH
 
-example: runver list python
+example: runver --list python
          runver 2 python -c "import sys; print(sys.version)"
+         sudo runver --switch 1 3 python
 ```
 
 ### Important note
